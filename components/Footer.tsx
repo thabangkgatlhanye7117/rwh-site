@@ -22,7 +22,7 @@ export default function Footer() {
         </div>
       </div>
 
-      <p className="mono mt-6 text-[11px] text-mute">Meadowlands, Soweto · Wednesdays & Saturdays · <a className="underline" href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a></p>
+      <p className="mono mt-6 text-[11px] text-mute">Meadowlands, Soweto · Wednesdays & Saturdays · <a className="underline" href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a> <a className="underline" href="https://bullasoft-studio.vercel.app">Powered by Bullasoft</a></p>
 
       {/* very large wordmark */}
       <div className="mt-10 flex items-end justify-center gap-3 text-ink" aria-hidden="true">
