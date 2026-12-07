@@ -80,10 +80,9 @@ export const placeholderMarathons: MarathonItem[] = [
 
 // PLACEHOLDER gallery (swap for real finish-line photos; managed in Supabase marathon_photos)
 export const placeholderGallery: GalleryPhoto[] = [
-  { id: 'g1', image_url: '/photos/crew-street.webp', caption: 'PLACEHOLDER race photo', year: 2026, marathon: 'Marathon' },
-  { id: 'g2', image_url: '/photos/flag.webp', caption: 'PLACEHOLDER race photo', year: 2026, marathon: 'Marathon' },
-  { id: 'g3', image_url: '/photos/crew-rain.webp', caption: 'PLACEHOLDER race photo', year: 2025, marathon: 'Marathon' },
-  { id: 'g4', image_url: '/photos/anniversary.webp', caption: 'PLACEHOLDER race photo', year: 2025, marathon: 'Marathon' },
+  { id: 'g1', image_url: '/photos/race-arch-blue.webp', caption: 'RWH at the start line', year: 2026, marathon: 'Race day' },
+  { id: 'g2', image_url: '/photos/race-red-crowd.webp', caption: 'No homie left behind', year: 2026, marathon: 'Race day' },
+  { id: 'g3', image_url: '/photos/race-arch-black.webp', caption: 'The crew before the start', year: 2026, marathon: 'Race day' },
 ]
 
 // PLACEHOLDER leaders
