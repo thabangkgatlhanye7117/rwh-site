@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --lime: #8cff85; /* neon lime accent: tune here */
+  --ink: #0a0a0a;
+  --paper: #f2f2f0;
+}
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  padding-bottom: 88px; /* room for the sticky CTA bar */
+}
+
+/* paper grain (SVG noise, no extra request) */
+.grain {
+  background-color: var(--paper);
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.07 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+.grain-dark {
+  background-color: var(--ink);
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.05 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* every photo is shown black & white with a touch of contrast */
+.bw { filter: grayscale(1) contrast(1.1); }
+
+/* headline + labels */
+.h-display { font-weight: 300; text-transform: uppercase; letter-spacing: -0.01em; line-height: 1.02; }
+.pill {
+  display: inline-block; background: var(--ink); color: #fff;
+  font-family: 'JetBrains Mono', ui-monospace, monospace; font-weight: 600;
+  font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 8px;
+}
+.pill-lime { background: var(--lime); color: var(--ink); }
+.mono { font-family: 'JetBrains Mono', ui-monospace, monospace; text-transform: uppercase; letter-spacing: 0.06em; }
+
+/* underline-only form fields */
+.field { width: 100%; background: transparent; border: 0; border-bottom: 1px solid var(--ink);
+  padding: 10px 0; font-size: 16px; outline: none; border-radius: 0; }
+.field:focus { border-bottom-width: 2px; }
+.field::placeholder { color: #9a9a96; }
+
+/* scroll reveal */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.in { opacity: 1; transform: none; }
+
+/* focus ring that works on both light and dark */
+:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
+.on-light :focus-visible { outline-color: var(--ink); }
+
+/* route drawing */
+.route-line { stroke: var(--lime); fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.route-draw { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); }
+.route-on .route-draw { animation: draw 4.2s cubic-bezier(.45,.05,.25,1) forwards; }
+.route-on .route-draw.second { animation-delay: 1.6s; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes pulse { 0% { r: 7; opacity: .9 } 100% { r: 26; opacity: 0 } }
+.pulse { animation: pulse 2s ease-out infinite; transform-box: fill-box; }
+
+/* runner loader */
+@keyframes cross { from { transform: translateX(-25vw); } to { transform: translateX(108vw); } }
+@keyframes bob { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-5px) } }
+@keyframes wipe { to { transform: translateY(-100%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .route-draw { stroke-dashoffset: 0 !important; animation: none !important; }
+  .pulse { animation: none; }
+}
+
+/* loader: skip on repeat visits (set before first paint) and for reduced motion */
+html[data-seen] .loader { display: none; }
+@media (prefers-reduced-motion: reduce) { .loader { display: none; } }
